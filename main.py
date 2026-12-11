@@ -46,7 +46,10 @@ def check_gate(text: str) -> None:
     body = text.rstrip("\n")
     assert 1 <= len(text) <= MAX_CHARS, f"line is {len(text)} characters"
     assert body.strip(), "line is blank"
+    assert body == body.strip(), "line must not pad with whitespace"
     assert "\n" not in body, "popup must be exactly one line"
+    # Plain ASCII keeps the byte count the judge sees predictable.
+    assert body.isascii(), "line must be plain ASCII"
 
 
 def main() -> None:
